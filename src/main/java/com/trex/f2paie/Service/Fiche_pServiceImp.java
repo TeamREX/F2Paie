@@ -28,7 +28,7 @@ public class Fiche_pServiceImp implements Fiche_pService{
 
     @Override
     public Fiche_P getFicheP(Integer id_fiche) {
-        return fiche_pRepository.findOne(id_fiche);
+        return fiche_pRepository.findById(id_fiche).orElse(null);
     }
 
     @Override
@@ -131,7 +131,7 @@ public class Fiche_pServiceImp implements Fiche_pService{
 
     @Override
     public int deleteFicheP(Integer id) {
-        fiche_pRepository.delete(id);
+        fiche_pRepository.deleteById(id);
         return 1;
     }
 

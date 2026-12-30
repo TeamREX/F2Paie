@@ -32,7 +32,7 @@ public class CompanyServiceImp implements CompanyService {
 
     @Override
     public Company getCompany(Integer cmpID) {
-        return companyRepository.findOne(cmpID);
+        return companyRepository.findById(cmpID).orElse(null);
     }
 
     @Override
@@ -44,7 +44,7 @@ public class CompanyServiceImp implements CompanyService {
 
     @Override
     public int removeCompany(Integer cmpID) {
-        companyRepository.delete(cmpID);
+        companyRepository.deleteById(cmpID);
         return 1;
     }
 

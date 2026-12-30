@@ -34,7 +34,7 @@ public class LeaveServiceImp implements LeaveService {
 
     @Override
     public Leave getLeaveById(Integer id) {
-        return leaveRepository.findOne(id);
+        return leaveRepository.findById(id).orElse(null);
     }
 
     @Override
@@ -46,7 +46,7 @@ public class LeaveServiceImp implements LeaveService {
 
     @Override
     public int deleteLeave(Integer leave) {
-        leaveRepository.delete(leave);
+        leaveRepository.deleteById(leave);
         return 1;
     }
 }

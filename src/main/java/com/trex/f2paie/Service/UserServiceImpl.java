@@ -30,12 +30,12 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public User findUser(Integer id) {
-        return userRepository.findOne(id);
+        return userRepository.findById(id).orElse(null);
     }
 
     @Override
     public void remove(Integer id) {
-        userRepository.delete(id);
+        userRepository.deleteById(id);
     }
 
     @Override

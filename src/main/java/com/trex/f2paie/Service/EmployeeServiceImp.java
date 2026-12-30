@@ -38,7 +38,7 @@ public class EmployeeServiceImp implements EmployeeService {
 
     @Override
     public Employee getEmployee(Integer empID) {
-        return employeeRepository.findOne(empID);
+        return employeeRepository.findById(empID).orElse(null);
     }
 
     @Override
@@ -57,7 +57,7 @@ public class EmployeeServiceImp implements EmployeeService {
 
     @Override
     public int removeEmployee(Integer empID) {
-        employeeRepository.delete(empID);
+        employeeRepository.deleteById(empID);
             return 1;
     }
 
